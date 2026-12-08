@@ -10,16 +10,20 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Compte fixe pour les essais et la connexion à l'API (mot de passe : password).
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        User::factory(2)->create();
+
+        $this->call([
+            RegionSeeder::class,
+            ProduitSeeder::class,
+            AnnonceSeeder::class,
         ]);
     }
 }
