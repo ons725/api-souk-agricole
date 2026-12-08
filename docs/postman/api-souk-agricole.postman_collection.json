@@ -1,0 +1,129 @@
+{
+    "info": {
+        "name": "API Souk Agricole",
+        "_postman_id": "7b8a8f1f-8c9d-4a53-9c1f-8e2a3b4c5d6e",
+        "description": "Collection Postman de l'API Souk Agricole. Variables : base_url, token. La connexion enregistre le jeton dans la variable token.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        { "key": "base_url", "value": "http://localhost:8000" },
+        { "key": "token", "value": "" }
+    ],
+    "item": [
+        {
+            "name": "Inscription",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ons Maraghni\",\n  \"email\": \"ons@example.com\",\n  \"password\": \"Souk2026!\",\n  \"password_confirmation\": \"Souk2026!\"\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/register", "host": ["{{base_url}}", "api", "register"], "path": ["api", "register"] }
+            }
+        },
+        {
+            "name": "Connexion",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (pm.response.code === 201) {",
+                            "    pm.collectionVariables.set('token', pm.response.json().token);",
+                            "}"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}", "api", "login"], "path": ["api", "login"] }
+            }
+        },
+        {
+            "name": "Utilisateur connecté",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/user", "host": ["{{base_url}}", "api", "user"], "path": ["api", "user"] }
+            }
+        },
+        {
+            "name": "Régions (liste publique)",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Accept", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/api/regions", "host": ["{{base_url}}", "api", "regions"], "path": ["api", "regions"] }
+            }
+        },
+        {
+            "name": "Créer une région",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Sidi Bouzid\",\n  \"slug\": \"sidi-bouzid\",\n  \"description\": \"Cereales et elevage.\"\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/regions", "host": ["{{base_url}}", "api", "regions"], "path": ["api", "regions"] }
+            }
+        },
+        {
+            "name": "Produits (liste publique, filtre région)",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Accept", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/api/produits?region=sfax&per_page=5", "host": ["{{base_url}}", "api", "produits"], "path": ["api", "produits"], "query": [{ "key": "region", "value": "sfax" }, { "key": "per_page", "value": "5" }] }
+            }
+        },
+        {
+            "name": "Créer un produit",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Huile d'olive\",\n  \"description\": \"Extra vierge.\",\n  \"prix\": 25.50,\n  \"unite\": \"L\",\n  \"region_id\": 2\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/produits", "host": ["{{base_url}}", "api", "produits"], "path": ["api", "produits"] }
+            }
+        },
+        {
+            "name": "Annonces (liste publique)",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Accept", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/api/annonces?per_page=5", "host": ["{{base_url}}", "api", "annonces"], "path": ["api", "annonces"], "query": [{ "key": "per_page", "value": "5" }] }
+            }
+        },
+        {
+            "name": "Créer une annonce",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "body": { "mode": "raw", "raw": "{\n  \"titre\": \"Dattes a vendre\",\n  \"description\": \"Dattes Deglet Nour, recolte fraiche de Gafsa.\",\n  \"prix\": 8.00,\n  \"quantite\": 100,\n  \"produit_id\": 2,\n  \"region_id\": 5,\n  \"actif\": true\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/annonces", "host": ["{{base_url}}", "api", "annonces"], "path": ["api", "annonces"] }
+            }
+        },
+        {
+            "name": "Modifier une annonce",
+            "request": {
+                "method": "PUT",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "body": { "mode": "raw", "raw": "{\n  \"titre\": \"Dattes a vendre - prix baisse\",\n  \"description\": \"Dattes Deglet Nour, recolte fraiche de Gafsa.\",\n  \"prix\": 7.50,\n  \"quantite\": 90,\n  \"produit_id\": 2,\n  \"region_id\": 5\n}", "options": { "raw": { "language": "json" } } },
+                "url": { "raw": "{{base_url}}/api/annonces/1", "host": ["{{base_url}}", "api", "annonces", "1"], "path": ["api", "annonces", "1"] }
+            }
+        },
+        {
+            "name": "Supprimer une annonce",
+            "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/annonces/1", "host": ["{{base_url}}", "api", "annonces", "1"], "path": ["api", "annonces", "1"] }
+            }
+        },
+        {
+            "name": "Déconnexion",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/logout", "host": ["{{base_url}}", "api", "logout"], "path": ["api", "logout"] }
+            }
+        }
+    ]
+}
